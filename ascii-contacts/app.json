@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "ASCII Contacts",
+    "slug": "ascii-contacts",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "splash": { "backgroundColor": "#0C0C0C" },
+    "android": {
+      "adaptiveIcon": { "backgroundColor": "#0C0C0C" },
+      "package": "com.pangeak.asciicontacts",
+      "statusBar": { "backgroundColor": "#0C0C0C", "barStyle": "light-content" }
+    },
+    "plugins": ["expo-contacts"]
+  }
+}
