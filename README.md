@@ -23,6 +23,7 @@ A suite of bare-minimal Android apps built with **React Native (Expo)**, styled 
 | [ascii-sysmon](#ascii-sysmon)     | System monitor (battery, storage, network) | Complete |
 | [ascii-messenger](#ascii-messenger) | Local messenger UI         | Complete |
 | [ascii-contacts](#ascii-contacts) | Device contacts viewer       | Complete |
+| [ascii-stocks](#ascii-stocks)     | Stock / ETF / crypto portfolio tracker | Complete |
 
 ---
 
@@ -252,6 +253,47 @@ git init && git add . && git commit -m "init"
 ```
 
 To connect apps (e.g., deep-link from Contacts into Messenger), use [Expo Linking](https://docs.expo.dev/guides/linking/) with custom URL schemes.
+
+---
+
+---
+
+### ascii-stocks
+
+Live stock portfolio tracker. No account, no API key — powered by Yahoo Finance's public endpoint.
+
+**Dependencies:** `@react-native-async-storage/async-storage`
+
+**Features:**
+- Add any stock, ETF, or crypto by ticker + number of shares (e.g. `AAPL` / `10`)
+- Shows live price, day change, day change %, and position value per holding
+- Portfolio total value + total day gain/loss at the top
+- Market state indicator: OPEN / PRE-MARKET / AFTER-HOURS / CLOSED
+- Auto-refreshes every 60 seconds
+- Validates ticker against Yahoo Finance before saving (instant error if symbol not found)
+- Long-press any row to remove it
+- Supports: US stocks, ETFs, international stocks, crypto (e.g. `BTC-USD`), indices
+
+```
+╔══════════════════════════════╗
+║      ASCII  STOCKS  v1       ║
+╠══════════════════════════════╣
+║ PORTFOLIO VALUE   $12,450.00 ║
+║ DAY GAIN/LOSS       +$84.22  ║
+║ [OPEN]   UPD: 14:32:07       ║
+╠══════════════════════════════╣
+║ TICKER / NAME    PRICE|CHG%  ║
+╠══════════════════════════════╣
+║ AAPL            $189.30      ║
+║ 10 shares       +0.84%       ║
+║                 $1,893.00    ║
+╟──────────────────────────────╢
+║ BTC-USD         $67,420.10   ║
+║ 0.1 shares      +1.23%       ║
+╚══════════════════════════════╝
+```
+
+> **Data source:** Yahoo Finance public API (`query1.finance.yahoo.com`). Free, no key required. Prices delayed ~15 min during market hours for most exchanges.
 
 ---
 
